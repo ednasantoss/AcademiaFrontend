@@ -1,0 +1,146 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--black-main);
+    border-bottom: 2px solid var(--red-main);
+    height: 70px;
+    user-select: none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #e31b23;
+    font-style: italic;
+}
+
+.navLinks {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+}
+
+/* 1. Estilo base para os links de texto (HOME, PLANOS, UNIDADES) */
+.navLinks li:not(.loginBtn) a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+/* 2. Efeito da linha apenas para os links de texto */
+.navLinks li:not(.loginBtn) a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #e31b23;
+    transition: width 0.3s ease;
+}
+
+.navLinks li:not(.loginBtn) a:hover::after {
+    width: 100%;
+}
+
+.navLinks li:not(.loginBtn) a:hover {
+    color: #e31b23;
+}
+
+/* 3. Estilo exclusivo para o BOTÃO DE LOGIN (A CAIXA) */
+.loginBtn a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e31b23;
+    color: #ffffff !important;
+    padding: 0 25px;
+    /* Padding apenas nas laterais */
+    height: 40px;
+    /* Altura fixa para não deformar */
+    border-radius: 5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+/* Remove qualquer tentativa de criar linha no botão de login */
+.loginBtn a::after {
+    display: none !important;
+}
+
+.loginBtn a:hover {
+    background-color: #fff;
+    color: #e31b23 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(230, 0, 0, 0.3);
+}
+
+.logo a {
+    color: #fff !important;
+    text-decoration: none;
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .navLinks {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .navLinks a {
+        font-size: 1rem;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 0.8rem;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .navLinks {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .loginBtn a {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+}

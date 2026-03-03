@@ -1,0 +1,467 @@
+.bgGeral {
+    background-color: #000000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 100px 20px 0 20px;
+    user-select: none;
+}
+
+.planosContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    flex: 1;
+}
+
+.tituloPrincipal {
+    color: #ffffff;
+    font-size: 4rem;
+    text-transform: uppercase;
+    font-style: italic;
+    margin-bottom: 60px;
+    text-shadow: 2px 2px #e31b23;
+}
+
+.gridPlanos {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cardPlano {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 350px;
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    border: 1px solid #333;
+}
+
+.cardPlano::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0.4) 100%);
+    z-index: 1;
+}
+
+.cardPlano:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(227, 27, 35, 0.2);
+    border-color: #e31b23;
+}
+
+.conteudoCard {
+    position: relative;
+    z-index: 2;
+    padding: 40px 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cardDestaque {
+    border: 3px solid #e31b23;
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(227, 27, 35, 0.4);
+    z-index: 5;
+}
+
+.cardDestaque .botaoAssinar {
+    background-color: #e31b23;
+    color: white;
+    box-shadow: 0 5px 15px rgba(227, 27, 35, 0.4);
+}
+
+.botaoDestaque {
+    background-color: #ffffff !important;
+    color: #e31b23 !important;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.botaoDestaque:hover {
+    background-color: #e31b23 !important;
+    color: #ffffff !important;
+    transform: scale(1.05);
+}
+
+.nomePlano {
+    font-size: 2.5rem;
+    color: #fff;
+    margin: 0;
+}
+
+.preco {
+    font-size: 4.5rem;
+    font-weight: 900;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    color: #e31b23;
+    margin: 10px 0;
+}
+
+.simbolo {
+    font-size: 1.2rem;
+    margin-right: 5px;
+}
+
+.mes {
+    font-size: 1rem;
+    color: #888;
+    margin-left: 5px;
+}
+
+.beneficios {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-bottom: 20px;
+    margin-top: 40px;
+}
+
+.beneficios li {
+    color: #ddd;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.beneficios li::before {
+    content: "▶";
+    color: #e31b23;
+    font-size: 0.8rem;
+}
+
+.botaoAssinar {
+    background-color: #e31b23;
+    color: white;
+    border: none;
+    padding: 18px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+    transition: 0.3s;
+}
+
+.botaoAssinar:hover {
+    background-color: #fff;
+    color: #e31b23;
+}
+
+.tagRecomendado {
+    background-color: #e31b23;
+    color: white;
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 8px 25px;
+    border-radius: 20px;
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cardVipAjuste {
+    background-size: cover !important;
+    background-position: center !important;
+    height: 100%;
+    min-height: 550px;
+}
+
+.notaRodape {
+    color: #666;
+    font-size: 0.7rem;
+    margin-top: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+.faqSection {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 0 20px;
+    user-select: none;
+}
+
+.tituloFaq {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.faqItem {
+    background: #111;
+    border: 1px solid #333;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.faqPergunta {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.faqResposta {
+    max-height: 0;
+    overflow: hidden;
+    transition: 0.4s;
+    padding: 0 20px;
+    color: #ccc;
+}
+
+.faqResposta.show {
+    max-height: 200px;
+    padding-bottom: 20px;
+}
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(to bottom, #0a0a0a, #000);
+    color: #ccc;
+    padding: 60px 20px 30px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    user-select: none;
+}
+
+.containerFooter {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* Logo */
+.footerBrand {
+    text-align: center;
+}
+
+.footerBrand img {
+    max-width: 150px;
+    margin-bottom: 20px;
+}
+
+/* Colunas principais */
+.footerColumns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    text-align: left;
+}
+
+.footerColumn {
+    margin: 0;
+}
+
+.footerColumn a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footerColumn a:hover {
+    color: var(--red-main);
+}
+
+.footerColumn {
+    flex: 1;
+    min-width: 200px;
+    margin: 10px;
+}
+
+.footerColumn p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.footerColumn h4 {
+    margin-bottom: 20px;
+    color: #e31b23;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.footerColumn ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footerColumn li {
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+
+/* Links rápidos */
+.footerLinks {
+    text-align: center;
+}
+
+.footerLinks a {
+    color: #ccc;
+    margin: 0 10px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footerLinks a:hover {
+    color: var(--red-main);
+}
+
+/* Contato */
+.footerContact p {
+    margin: 5px 0;
+}
+
+/* Redes sociais */
+.footerSocial {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.footerSocial a {
+    font-size: 0.9rem;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.footerSocial a:hover {
+    color: #e31b23;
+    padding-left: 5px;
+}
+
+.footerSocial svg {
+    font-size: 1.2rem;
+}
+
+/* Copyright */
+.copy {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* --- RESPONSIVIDADE --- */
+
+/* Tablets e Telas Médias (max-width: 992px) */
+@media (max-width: 992px) {
+    .gridPlanos {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 colunas nos tablets */
+        gap: 20px;
+    }
+
+    .tituloPrincipal {
+        font-size: 2.5rem;
+    }
+}
+
+/* Celulares (max-width: 768px) */
+@media (max-width: 768px) {
+    .planosContainer {
+        padding: 40px 20px;
+    }
+
+    .tituloPrincipal {
+        font-size: 2rem;
+    }
+
+    /* Cards em uma única coluna */
+    .gridPlanos {
+        grid-template-columns: 1fr;
+    }
+
+    .cardPlano {
+        min-height: 450px;
+        /* Reduz um pouco a altura no celular */
+    }
+
+    .cardDestaque {
+        transform: scale(1);
+        /* Remove o zoom no celular para não cortar */
+    }
+
+    .cardDestaque:hover {
+        transform: translateY(-5px);
+    }
+
+    /* FAQ no celular */
+    .faqSection {
+        margin: 50px auto;
+    }
+
+    .tituloFaq {
+        font-size: 1.8rem;
+    }
+
+    .faqPergunta h3 {
+        font-size: 1rem;
+    }
+
+    /* Footer no celular */
+    .footerColumns {
+        grid-template-columns: 1fr;
+        /* Colunas do footer viram uma só */
+        text-align: center;
+        gap: 30px;
+    }
+
+    .footerSocial {
+        justify-content: center;
+    }
+
+    .footerLinks {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+}
+
+/* Celulares Pequenos (max-width: 480px) */
+@media (max-width: 480px) {
+    .preco {
+        font-size: 3rem;
+        /* Diminui um pouco o valor do preço */
+    }
+
+    .botaoAssinar {
+        width: 100%;
+        /* Botão ocupa a largura toda */
+    }
+}

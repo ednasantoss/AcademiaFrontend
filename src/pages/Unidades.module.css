@@ -1,0 +1,182 @@
+/* 1. Estrutura Global e Fundo */
+.container {
+    padding-top: 120px;
+    background: #f4f4f4;
+    /* Cinza claro para os cards brancos saltarem */
+    min-height: 100vh;
+}
+
+.topo {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.topo h1 {
+    color: #1a1a1a;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.inputBusca {
+    width: 90%;
+    max-width: 500px;
+    padding: 15px 25px;
+    border-radius: 40px;
+    border: 2px solid #ddd;
+    outline: none;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.inputBusca:focus {
+    border-color: #e60000;
+    box-shadow: 0 5px 15px rgba(230, 0, 0, 0.1);
+}
+
+/* 2. Grid e Layout dos Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 50px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    /* Sombra que você pediu */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    /* Efeito de flutuar */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* 3. Imagem e Tag de Preço */
+.imageContainer {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.imageContainer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tagPreco {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: rgba(230, 0, 0, 0.9);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 12px;
+    text-align: right;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.tagPreco span {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.valorPromocional {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin: 2px 0;
+}
+
+.valorPromocional small {
+    font-size: 0.9rem;
+}
+
+.detalhePromo {
+    font-size: 0.6rem;
+    opacity: 0.9;
+}
+
+/* 4. Conteúdo de Texto e Diferenciais */
+.info {
+    padding: 30px;
+    /* Alinhamento com mais respiro */
+    text-align: left;
+}
+
+.info h3 {
+    color: #111;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.info p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* Seção de Ícones SVG */
+.diferenciais {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    /* Linha divisória sutil */
+}
+
+.iconItem {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f8f8;
+    border-radius: 10px;
+    color: #555;
+    transition: 0.3s;
+}
+
+.iconItem:hover {
+    background: #eee;
+    color: #e60000;
+}
+
+.iconItem svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* 5. Botão de Ação */
+.btnMatricula {
+    width: 100%;
+    padding: 16px;
+    background: #e60000;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btnMatricula:hover {
+    background: #c00000;
+    transform: scale(1.02);
+}
