@@ -1,83 +1,142 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import styles from './Unidades.module.css';
 
-// 1. IMPORTAÇÕES DAS IMAGENS
 import imgSaude from '../assets/unidadeSaude.png';
 import imgSantoAmaro from '../assets/unidadeSantoAmaro.png';
+import imgPaulista from '../assets/unidadePaulista.png';
+import imgPinheiros from '../assets/unidadePinheiros.png';
+import imgVilaMadalena from '../assets/unidadeVilaMadalena.png';
+import imgMoema from '../assets/unidadeMoema.png';
+import imgTatuape from '../assets/unidadeTatuape.png';
+import imgItaimBibi from '../assets/unidadeItaimBibi.png';
+import imgSantana from '../assets/unidadeSantana.png';
+import imgMorumbi from '../assets/unidadeMorumbi.png';
+import imgPerdizes from '../assets/unidadePerdizes.png';
+import imgLiberdade from '../assets/unidadeLiberdade.png';
 
-// 2. ÍCONES SVG (Definidos corretamente para não quebrar)
-const IconWifi = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>;
-const IconCar = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><rect x="1" y="3" width="22" height="13" rx="2" ry="2"></rect><path d="M7 21h0"></path><path d="M17 21h0"></path><path d="M14 3v4"></path><path d="M20 7h-8"></path></svg>;
-const IconShower = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><path d="M7 4a5 5 0 0 1 10 0v16"></path><path d="M15 19l2 2"></path><path d="M17 15l2 2"></path><path d="M19 11l2 2"></path></svg>;
-const IconAir = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><path d="M20 12.18V5.82"></path><path d="M4 12.18V5.82"></path><path d="M12 20v-8"></path><path d="M17 20v-5"></path><path d="M7 20v-5"></path></svg>;
+const ITENS_POR_PAGINA = 3;
 
 const unidadesData = [
-    {
-        id: 1,
-        nome: "Saúde",
-        endereco: "Av. Saúde, XXXX - São Paulo - SP",
-        imagem: imgSaude,
-        preco: "9,90",
-    },
-    {
-        id: 2,
-        nome: "Santo Amaro",
-        endereco: "Av. Santo Amaro, XXXX - São Paulo - SP",
-        imagem: imgSantoAmaro,
-        preco: "9,90",
-    }
+    { id: 1, nome: "MaxFit Saúde", endereco: "Rua das Figueiras, 9999", bairro: "Saúde", preco: "9,90", imagem: imgSaude },
+    { id: 2, nome: "MaxFit Santo Amaro", endereco: "Rua do Comércio, 8888", bairro: "Santo Amaro", preco: "9,90", imagem: imgSantoAmaro },
+    { id: 3, nome: "MaxFit Paulista", endereco: "Alameda das Flores, 777", bairro: "Bela Vista", preco: "19,90", imagem: imgPaulista },
+    { id: 4, nome: "MaxFit Pinheiros", endereco: "Rua dos Artistas, 666", bairro: "Pinheiros", preco: "9,90", imagem: imgPinheiros },
+    { id: 5, nome: "MaxFit Vila Madalena", endereco: "Rua do Grafite, 555", bairro: "Vila Madalena", preco: "14,90", imagem: imgVilaMadalena },
+    { id: 6, nome: "MaxFit Moema", endereco: "Av. das Árvores, 123", bairro: "Moema", preco: "9,90", imagem: imgMoema },
+    { id: 7, nome: "MaxFit Tatuapé", endereco: "Rua do Metrô, 444", bairro: "Tatuapé", preco: "9,90", imagem: imgTatuape },
+    { id: 8, nome: "MaxFit Itaim Bibi", endereco: "Av. Faria Lima, 1000", bairro: "Itaim Bibi", preco: "19,90", imagem: imgItaimBibi },
+    { id: 9, nome: "MaxFit Santana", endereco: "Rua Voluntários, 222", bairro: "Santana", preco: "9,90", imagem: imgSantana },
+    { id: 10, nome: "MaxFit Morumbi", endereco: "Rua Panamby, 88", bairro: "Morumbi", preco: "14,90", imagem: imgMorumbi },
+    { id: 11, nome: "MaxFit Perdizes", endereco: "Rua da PUC, 333", bairro: "Perdizes", preco: "9,90", imagem: imgPerdizes },
+    { id: 12, nome: "MaxFit Liberdade", endereco: "Rua Galvão Bueno, 150", bairro: "Liberdade", preco: "9,90", imagem: imgLiberdade },
 ];
 
+const BotoesUnidade = () => (
+    <div className="btn-group-maxfit">
+        <button className="btn-main-red">
+            Matricule-se
+        </button>
+        <button className="btn-outline-dark">
+            Ver detalhes
+        </button>
+    </div>
+);
+
 const Unidades = () => {
+    const navigate = useNavigate();
     const [busca, setBusca] = useState('');
 
+    const [quantidade, setQuantidade] = useState(ITENS_POR_PAGINA);
+
+    const handleLocalizacao = () => {
+        if ("geolocation" in navigator) {
+            // Mostra pro usuário que está processando
+            console.log("Solicitando acesso...");
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    // SUCESSO: Vamos simular que as unidades 'Saúde' são as mais próximas
+                    alert("Localização detectada com sucesso!");
+                    setBusca("Saúde"); // Isso vai filtrar automaticamente a lista
+                    setQuantidade(ITENS_POR_PAGINA);
+                },
+                (error) => {
+                    // ERRO: Geralmente o usuário clicou em "Bloquear" na janelinha do navegador
+                    console.error(error);
+                    alert("Erro: Por favor, permita o acesso à localização nas configurações do seu navegador (clique no cadeado ao lado da URL).");
+                }
+            );
+        } else {
+            alert("Seu navegador não suporta geolocalização.");
+        }
+    };
+
     const filtradas = unidadesData.filter(u =>
-        u.nome.toLowerCase().includes(busca.toLowerCase())
+        u.nome.toLowerCase().includes(busca.toLowerCase()) ||
+        u.bairro.toLowerCase().includes(busca.toLowerCase())
     );
 
+    const carregarMais = () => {
+        setQuantidade(prev => prev + ITENS_POR_PAGINA);
+    };
+
     return (
-        <div className={styles.container}>
-            <section className={styles.topo}>
-                <h1>E aí, onde você quer treinar?</h1>
-                <input
-                    className={styles.inputBusca}
-                    placeholder="Digite o bairro ou cidade"
-                    onChange={(e) => setBusca(e.target.value)}
-                />
-            </section>
+        <div className={styles.pageLayout}>
+            <aside className={styles.sidebar}>
+                <h2 className={styles.tituloFiltro}>Filtros</h2>
+                <button className={styles.btnLocation} onClick={handleLocalizacao}>
+                    Habilitar localização
+                </button>
 
-            <div className={styles.grid}>
-                {filtradas.map(unidade => (
-                    <div key={unidade.id} className={styles.card}>
+                <div className={styles.filterGroup}>
+                    <label>Estado</label>
+                    <select className={styles.selectFiltro}><option>São Paulo</option></select>
+                </div>
 
-                        <div className={styles.imageContainer}>
-                            <img src={unidade.imagem} alt={unidade.nome} />
-                            <div className={styles.tagPreco}>
-                                <span>A partir de</span>
-                                <div className={styles.valorPromocional}>
-                                    <small>R$</small> {unidade.preco}
-                                </div>
-                                <small className={styles.detalhePromo}>nos 3 primeiros meses*</small>
-                            </div>
-                        </div>
+                <div className={styles.filterGroup}>
+                    <label>Nome da Unidade</label>
+                    <input
+                        className={styles.inputFiltro}
+                        type="text"
+                        placeholder="Ex: Paulista"
+                        onChange={(e) => {
+                            setBusca(e.target.value);
+                            setQuantidade(ITENS_POR_PAGINA); // Reseta a contagem ao buscar
+                        }}
+                    />
+                </div>
+            </aside>
 
-                        <div className={styles.info}>
-                            <h3>{unidade.nome}</h3>
-                            <p>{unidade.endereco}</p>
-
-                            {/* DIFERENCIAIS: Dentro da info para alinhar bem */}
-                            <div className={styles.diferenciais}>
-                                <div className={styles.iconItem} title="Wi-fi"><IconWifi /></div>
-                                <div className={styles.iconItem} title="Estacionamento"><IconCar /></div>
-                                <div className={styles.iconItem} title="Chuveiro"><IconShower /></div>
-                                <div className={styles.iconItem} title="Ar-condicionado"><IconAir /></div>
+            <main className={styles.mainContent}>
+                <div className={styles.grid}>
+                    {filtradas.slice(0, quantidade).map(unidade => (
+                        <div key={unidade.id} className={styles.card} onClick={() => navigate('/planos')}>
+                            <div className={styles.imageBox}>
+                                <img src={unidade.imagem} alt={unidade.nome} />
+                                <span className={styles.badgePreco}>A partir de R$ {unidade.preco}</span>
                             </div>
 
-                            <button className={styles.btnMatricula}>Matricule-se</button>
+                            <div className={styles.cardInfo}>
+                                <h3>{unidade.nome}</h3>
+                                <p className={styles.enderecoText}>{unidade.endereco}</p>
+                                <p className={styles.bairroText}>{unidade.bairro}, SP</p>
+
+                                <button className={styles.btnPrimary}>Matricule-se</button>
+                                <button className={styles.btnSecondary}>Ver detalhes</button>
+                            </div>
                         </div>
+                    ))}
+                </div>
+
+                {quantidade < filtradas.length && (
+                    <div className={styles.containerVerMais}>
+                        <button className={styles.btnVerMais} onClick={carregarMais}>
+                            Ver mais unidades
+                        </button>
                     </div>
-                ))}
-            </div>
+                )}
+            </main>
         </div>
     );
 };

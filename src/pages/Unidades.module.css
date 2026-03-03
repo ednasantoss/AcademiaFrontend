@@ -1,168 +1,145 @@
-/* 1. Estrutura Global e Fundo */
-.container {
-    padding-top: 120px;
-    background: #f4f4f4;
-    /* Cinza claro para os cards brancos saltarem */
+/* 1. Estrutura Principal */
+.pageLayout {
+    display: flex;
+    background-color: #f4f4f4;
+    /* Fundo cinza claro igual ao print que você mandou */
     min-height: 100vh;
+    padding-top: 100px;
 }
 
-.topo {
-    text-align: center;
-    margin-bottom: 50px;
+/* 2. Sidebar de Filtros (Estilo Card Branco) */
+.sidebar {
+    width: 300px;
+    background: white;
+    padding: 30px;
+    margin-left: 20px;
+    border-radius: 15px;
+    height: fit-content;
+    /* Se ajusta ao conteúdo */
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-.topo h1 {
-    color: #1a1a1a;
-    font-size: 2.2rem;
-    margin-bottom: 20px;
+.sidebar h2 {
+    font-size: 1.5rem;
     font-weight: 800;
+    margin-bottom: 20px;
+    color: #1a1a1a;
 }
 
-.inputBusca {
-    width: 90%;
-    max-width: 500px;
-    padding: 15px 25px;
-    border-radius: 40px;
-    border: 2px solid #ddd;
+.btnLocation {
+    width: 100%;
+    background: #e60000;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btnLocation:hover {
+    background: #c00000;
+    transform: scale(1.02);
+}
+
+.btnLocation:active {
+    transform: scale(0.98);
+}
+
+.filterGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.filterGroup label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #666;
+}
+
+.selectFiltro,
+.inputFiltro {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
     outline: none;
-    font-size: 1rem;
-    transition: 0.3s;
 }
 
-.inputBusca:focus {
-    border-color: #e60000;
-    box-shadow: 0 5px 15px rgba(230, 0, 0, 0.1);
+/* 3. Área dos Cards */
+.mainContent {
+    flex: 1;
+    padding: 0 40px 50px;
 }
 
-/* 2. Grid e Layout dos Cards */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px 50px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
 }
 
+/* 4. Card Estilo Smart Fit */
 .card {
     background: white;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    /* Sombra que você pediu */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.3s ease;
+    cursor: pointer;
 }
 
 .card:hover {
     transform: translateY(-8px);
-    /* Efeito de flutuar */
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
-/* 3. Imagem e Tag de Preço */
-.imageContainer {
+.imageBox {
     position: relative;
-    height: 220px;
-    overflow: hidden;
+    height: 200px;
 }
 
-.imageContainer img {
+.imageBox img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.tagPreco {
+.badgePreco {
     position: absolute;
-    bottom: 15px;
-    right: 15px;
-    background: rgba(230, 0, 0, 0.9);
+    bottom: 12px;
+    left: 12px;
+    background: #e60000;
     color: white;
-    padding: 10px 15px;
-    border-radius: 12px;
-    text-align: right;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-}
-
-.tagPreco span {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    font-weight: bold;
-}
-
-.valorPromocional {
-    font-size: 1.8rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.8rem;
     font-weight: 900;
-    margin: 2px 0;
 }
 
-.valorPromocional small {
-    font-size: 0.9rem;
+/* 5. Info e Botões */
+.cardInfo {
+    padding: 25px;
 }
 
-.detalhePromo {
-    font-size: 0.6rem;
-    opacity: 0.9;
-}
-
-/* 4. Conteúdo de Texto e Diferenciais */
-.info {
-    padding: 30px;
-    /* Alinhamento com mais respiro */
-    text-align: left;
-}
-
-.info h3 {
-    color: #111;
-    font-size: 1.5rem;
-    margin-bottom: 10px;
+.cardInfo h3 {
+    font-size: 1.4rem;
     font-weight: 800;
+    margin-bottom: 5px;
 }
 
-.info p {
-    color: #666;
+.enderecoText,
+.bairroText {
+    color: #777;
     font-size: 0.9rem;
-    margin-bottom: 20px;
-    line-height: 1.4;
+    margin: 0;
 }
 
-/* Seção de Ícones SVG */
-.diferenciais {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 25px;
-    padding-top: 15px;
-    border-top: 1px solid #eee;
-    /* Linha divisória sutil */
-}
-
-.iconItem {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f8f8f8;
-    border-radius: 10px;
-    color: #555;
-    transition: 0.3s;
-}
-
-.iconItem:hover {
-    background: #eee;
-    color: #e60000;
-}
-
-.iconItem svg {
-    width: 20px;
-    height: 20px;
-}
-
-/* 5. Botão de Ação */
-.btnMatricula {
+.btnPrimary {
     width: 100%;
     padding: 16px;
     background: #e60000;
@@ -171,12 +148,107 @@
     border-radius: 50px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    margin-top: 20px;
     cursor: pointer;
-    transition: 0.3s ease;
 }
 
-.btnMatricula:hover {
-    background: #c00000;
-    transform: scale(1.02);
+.btnSecondary {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* 6. Botão Ver Mais (Novo) */
+.containerVerMais {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.btnVerMais {
+    background: white;
+    color: #e60000;
+    border: 2px solid #e60000;
+    padding: 15px 50px;
+    border-radius: 50px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btnVerMais:hover {
+    background: #e60000;
+    color: white;
+}
+
+/* Container para alinhar os botões no card */
+.btn-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* Base comum para ambos os botões */
+.btn-maxfit {
+    width: 100%;
+    padding: 14px 24px;
+    border-radius: 50px;
+    /* Estilo pílula profissional */
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Botão MATRICULE-SE (Destaque Vermelho) */
+.btn-primary {
+    background-color: #e60000;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(230, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: #ff0000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(230, 0, 0, 0.3);
+}
+
+/* Botão VER DETALHES (Vazado/Outline) */
+.btn-secondary {
+    background-color: transparent;
+    color: #333;
+    border: 2px solid #ddd;
+}
+
+.btn-secondary:hover {
+    border-color: #e60000;
+    color: #e60000;
+    background-color: rgba(230, 0, 0, 0.05);
+}
+
+/* --- HOVERS PARA AS CLASSES DA SEÇÃO 5 --- */
+
+.btnPrimary:hover {
+    background-color: #ff0000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(230, 0, 0, 0.3);
+}
+
+.btnSecondary:hover {
+    border-color: #e60000;
+    color: #e60000;
+    background-color: rgba(230, 0, 0, 0.05);
 }
