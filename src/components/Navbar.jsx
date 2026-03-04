@@ -14,6 +14,7 @@ const Navbar = () => {
                 <li><Link to="/">Home</Link></li>
                 <li><Link to="/planos">Planos</Link></li>
                 <li><Link to="/unidades">Unidades</Link></li>
+                <li><Link to="/cadastro">Cadastro</Link></li>
                 <li className={styles.loginBtn}><Link to="/login">Login</Link></li>
             </ul>
         </nav>

@@ -32,39 +32,30 @@ const unidadesData = [
     { id: 12, nome: "MaxFit Liberdade", endereco: "Rua Galvão Bueno, 150", bairro: "Liberdade", preco: "9,90", imagem: imgLiberdade },
 ];
 
-const BotoesUnidade = () => (
-    <div className="btn-group-maxfit">
-        <button className="btn-main-red">
-            Matricule-se
-        </button>
-        <button className="btn-outline-dark">
-            Ver detalhes
-        </button>
-    </div>
-);
-
 const Unidades = () => {
     const navigate = useNavigate();
     const [busca, setBusca] = useState('');
-
     const [quantidade, setQuantidade] = useState(ITENS_POR_PAGINA);
 
+    // FUNÇÃO PARA CLICAR NA UNIDADE E IR PRO CADASTRO
+    const handleEscolherUnidade = (unidade) => {
+        localStorage.setItem('unidade_selecionada', JSON.stringify(unidade));
+        navigate('/cadastro');
+    };
+
+    // FUNÇÃO DA LOCALIZAÇÃO (CORRIGIDA)
     const handleLocalizacao = () => {
         if ("geolocation" in navigator) {
-            // Mostra pro usuário que está processando
             console.log("Solicitando acesso...");
-
             navigator.geolocation.getCurrentPosition(
                 (position) => {
-                    // SUCESSO: Vamos simular que as unidades 'Saúde' são as mais próximas
                     alert("Localização detectada com sucesso!");
-                    setBusca("Saúde"); // Isso vai filtrar automaticamente a lista
+                    setBusca("Saúde");
                     setQuantidade(ITENS_POR_PAGINA);
                 },
                 (error) => {
-                    // ERRO: Geralmente o usuário clicou em "Bloquear" na janelinha do navegador
                     console.error(error);
-                    alert("Erro: Por favor, permita o acesso à localização nas configurações do seu navegador (clique no cadeado ao lado da URL).");
+                    alert("Erro: Por favor, permita o acesso à localização.");
                 }
             );
         } else {
@@ -100,9 +91,10 @@ const Unidades = () => {
                         className={styles.inputFiltro}
                         type="text"
                         placeholder="Ex: Paulista"
+                        value={busca}
                         onChange={(e) => {
                             setBusca(e.target.value);
-                            setQuantidade(ITENS_POR_PAGINA); // Reseta a contagem ao buscar
+                            setQuantidade(ITENS_POR_PAGINA);
                         }}
                     />
                 </div>
@@ -111,7 +103,11 @@ const Unidades = () => {
             <main className={styles.mainContent}>
                 <div className={styles.grid}>
                     {filtradas.slice(0, quantidade).map(unidade => (
-                        <div key={unidade.id} className={styles.card} onClick={() => navigate('/planos')}>
+                        <div
+                            key={unidade.id}
+                            className={styles.card}
+                            onClick={() => handleEscolherUnidade(unidade)}
+                        >
                             <div className={styles.imageBox}>
                                 <img src={unidade.imagem} alt={unidade.nome} />
                                 <span className={styles.badgePreco}>A partir de R$ {unidade.preco}</span>

@@ -4,6 +4,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import Planos from './pages/Planos';
 import Unidades from './pages/Unidades';
+import Cadastro from './pages/Cadastro';
 import './App.css';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
                         <Route path="/" element={<Home />} />
                         <Route path="/planos" element={<Planos />} />
                         <Route path="/unidades" element={<Unidades />} />
+                        <Route path="/cadastro" element={<Cadastro />} />
                     </Routes>
                 </main>
             </div>
