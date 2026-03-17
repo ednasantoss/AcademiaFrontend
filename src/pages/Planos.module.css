@@ -109,7 +109,8 @@
     font-size: 4.5rem;
     font-weight: 900;
     display: flex;
-    align-items: baseline;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
     color: #e31b23;
     margin: 10px 0;
@@ -118,12 +119,32 @@
 .simbolo {
     font-size: 1.2rem;
     margin-right: 5px;
+    vertical-align: super;
 }
 
-.mes {
-    font-size: 1rem;
-    color: #888;
-    margin-left: 5px;
+.tagPromocional {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #e31b23;
+    font-size: 0.95rem;
+    font-weight: 900;
+    padding: 6px 15px;
+    border-radius: 2px;
+    margin-top: 12px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    box-shadow: 0 0 15px rgba(227, 27, 35, 0.4);
+    border-left: 4px solid #e31b23;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px #ffcc00;
+    }
+
+    to {
+        box-shadow: 0 0 15px #ffcc00;
+    }
 }
 
 .beneficios {
@@ -152,13 +173,17 @@
 .botaoAssinar {
     background-color: #e31b23;
     color: white;
+    width: 100%;
+    padding: 15px;
     border: none;
-    padding: 18px;
+    border-radius: 4px;
     font-weight: bold;
-    font-size: 1.2rem;
+    text-transform: uppercase;
     cursor: pointer;
-    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
-    transition: 0.3s;
+    transition: background 0.3s ease;
+    margin-top: 20px;
+    display: block;
+    font-size: 14px;
 }
 
 .botaoAssinar:hover {

@@ -1,51 +1,42 @@
-/* Cadastro.module.css */
-
 .pageLayout {
-    background-color: #ffffff;
+    background-color: var(--white);
     min-height: 100vh;
-    font-family: 'Arial Black', 'Arial', sans-serif;
-    color: #333;
+    font-family: 'Arial', sans-serif;
+    color: #444;
+    user-select: none;
 }
 
-/* Remover o headerNegro daqui pois sua Navbar é separada */
+.topBar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: flex-start;
+    border: none !important;
+}
 
 .mainWrapper {
     display: flex;
+    justify-content: center;
+    gap: 40px;
     align-items: flex-start;
-    /* OBRIGATÓRIO para o sticky funcionar */
-    max-width: 1200px;
-    margin: 40px auto;
-    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
 }
 
 .colunaEsquerda {
     flex: 1;
 }
 
-.colunaDireita {
-    width: 400px;
-    /* Certifique-se que não há overflow: hidden aqui ou nos pais */
-}
-
-.cardFixo {
-    position: sticky;
-    top: 30px;
-    /* Distância que ele para do topo ao rolar */
-    background: #fff;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-}
-
 .tituloGigante {
-    font-size: clamp(28px, 5vw, 38px);
-    color: #000;
-    margin-bottom: 5px;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 38px;
+    color: var(--black-main);
     text-transform: uppercase;
-}
-
-.vermelho {
-    color: #ff0000;
+    margin-bottom: 5px;
+    padding-left: 15px;
+    border-left: 8px solid var(--red-main);
 }
 
 .chamada {
@@ -55,51 +46,70 @@
     margin-bottom: 30px;
 }
 
+.phoneBox {
+    width: 100% !important;
+}
+
+.phoneBox :global(.form-control) {
+    width: 100% !important;
+    height: 54px !important;
+    padding: 16px 16px 16px 50px !important;
+    border: 2px solid #999 !important;
+    border-radius: 8px !important;
+    background-color: #ffffff !important;
+    font-size: 15px !important;
+    color: #333 !important;
+}
+
+.phoneBox :global(.flag-dropdown) {
+    border: 2px solid #999 !important;
+    border-right: none !important;
+    border-radius: 8px 0 0 8px !important;
+    background-color: #f5f5f5 !important;
+}
+
 .containerCampos {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    /* Espaçamento entre os campos */
-}
-
-.itemCampo {
-    margin-bottom: 5px;
 }
 
 .itemCampo label {
     display: block;
     font-weight: 900;
-    font-size: 13px;
+    font-size: 11px;
+    color: var(--black-main);
     margin-bottom: 8px;
     text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .itemCampo input,
 .itemCampo select {
     width: 100%;
-    padding: 14px;
-    border: 1px solid #ddd;
+    padding: 15px;
+    border: 2px solid #999;
     border-radius: 8px;
+    background: #ffffff;
     font-size: 15px;
-    background: #fafafa;
-    box-sizing: border-box;
-    transition: border-color 0.2s;
+    color: #333;
+    display: block;
+    transition: all 0.2s ease;
 }
 
-.itemCampo input:focus,
-.itemCampo select:focus {
-    border-color: #ff0000;
+.itemCampo select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+.itemCampo input:focus {
+    background: #ffffff;
+    border-color: var(--red-main);
+    box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.1);
     outline: none;
-}
-
-/* Ajuste do PhoneInput */
-.phoneBox :global(.form-control) {
-    width: 100% !important;
-    height: 48px !important;
-    background: #fafafa !important;
-    border: 1px solid #ddd !important;
-    border-radius: 8px !important;
-    font-size: 15px !important;
 }
 
 .linhaDupla {
@@ -107,195 +117,272 @@
     gap: 20px;
 }
 
-.linhaDupla>div {
-    flex: 1;
-}
-
 .btnAcao {
-    background: #ff0000;
-    color: #fff;
+    background: var(--red-main);
     width: 100%;
     padding: 20px;
     border: none;
     border-radius: 40px;
-    font-weight: 900;
+    font-family: 'Arial Black', sans-serif;
     font-size: 16px;
     cursor: pointer;
     margin-top: 35px;
-    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.3);
-    transition: background 0.3s;
     text-transform: uppercase;
 }
 
 .btnAcao:hover {
-    background: #cc0000;
+    background-color: #cc0000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(230, 0, 0, 0.4);
+    transition: all 0.2s ease;
 }
 
-/* === NOVO: SEÇÃO DE PAGAMENTOS E SEGURANÇA === */
+.btnVoltar {
+    background-color: var(--black-main);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: 'Arial Black', sans-serif;
+    text-transform: uppercase;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btnVoltar:hover {
+    background-color: var(--red-main);
+}
+
+.colunaDireita {
+    width: 380px;
+}
+
+.tituloResumo {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 20px;
+    color: var(--black-main);
+    margin-bottom: 20px;
+}
+
+.cardResumo {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px !important;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.blocoUnidade {
+    margin-bottom: 25px;
+}
+
+.blocoUnidade strong {
+    display: block;
+    font-size: 16px;
+    color: var(--black-main);
+}
+
+.blocoUnidade p {
+    font-size: 13px;
+    color: #666;
+    margin: 5px 0;
+}
+
+.blocoPlano {
+    margin-bottom: 20px;
+}
+
+.tagPlano {
+    background: var(--black-main);
+    color: var(--white);
+    padding: 12px;
+    text-align: center;
+    font-family: 'Arial Black', sans-serif;
+    text-transform: uppercase;
+    border-radius: 6px;
+}
+
+.tabelaPrecos {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.linhaPreco {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0 !important;
+}
+
+.linhaPreco span {
+    font-size: 15px !important;
+    color: var(--black-main);
+    flex: 1;
+}
+
+.linhaPreco strong {
+    white-space: nowrap;
+    margin-left: 10px;
+}
+
 .secaoSegurancaPagamento {
     margin-top: 60px;
-    border-top: 1px solid #eee;
+    border-top: 1px solid #eeeeee;
     padding-top: 40px;
 }
 
 .containerBandeiras {
     display: flex;
     gap: 40px;
-    margin-bottom: 40px;
-}
-
-.colunaBandeiras h4 {
-    font-size: 14px;
-    color: #000;
-    margin-bottom: 15px;
-    font-weight: 900;
+    margin-bottom: 30px;
 }
 
 .listaLogos {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-}
-
-.listaLogos img {
-    height: 25px;
-    /* Tamanho controlado dos logos */
-    filter: grayscale(100%);
-    /* Mantém visual limpo */
-    opacity: 0.7;
-    transition: filter 0.2s, opacity 0.2s;
-}
-
-.listaLogos img:hover {
-    filter: grayscale(0%);
-    opacity: 1;
+    gap: 15px;
+    font-size: 24px;
+    margin-top: 10px;
+    color: var(--gray-text);
 }
 
 .blocoAmbienteSeguro {
     display: flex;
     align-items: center;
     gap: 15px;
+    background: var(--white);
+    padding: 15px;
+    border-radius: 8px;
 }
 
-.iconeCadeado {
-    color: #000;
+.footerFormulario {
+    margin-top: 10px;
+    padding: 15px 0;
+    border-top: 1px solid #eeeeee;
 }
 
-.textoSeguro h5 {
-    font-size: 14px;
-    color: #000;
-    margin: 0;
-    font-weight: 900;
-}
-
-.textoSeguro p {
-    font-size: 12px;
+.textoPrivacidade p {
+    font-size: 13px;
     color: #666;
-    margin: 2px 0 0 0;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-align: left;
 }
 
-/* === AJUSTE: RESUMO DA COMPRA FIEL AO LAYOUT === */
-.colunaDireita {
-    width: 400px;
-    position: sticky;
-    top: 30px;
-    align-self: flex-start;
+.textoPrivacidade strong {
+    color: var(--black-main)
 }
 
-.tituloResumo {
-    font-size: 20px;
-    color: #000;
-    font-weight: 900;
-    margin-top: 0;
-    margin-bottom: 25px;
+.textoPrivacidade a {
+    color: var(--red-main);
+    text-decoration: underline;
 }
 
-.cardDetalhe {
-    background: #fff;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+.msgErro {
+    color: #e31b23;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-top: 4px;
+    display: block;
+}
+
+.inputErro {
+    border: 1.5px solid #e31b23 !important;
+}
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.modalContent {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid #e31b23;
+    max-width: 400px;
+    width: 90%;
+    animation: scaleUp 0.3s ease-out;
+}
+
+.modalIcon {
+    font-size: 3rem;
     margin-bottom: 20px;
 }
 
-.tagPretaCard {
-    background: #000;
+.modalContent h3 {
     color: #fff;
-    padding: 15px;
-    text-align: center;
-    font-weight: 900;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.modalContent p {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.btnClose {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #666;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.btnClose:hover {
+    color: #e31b23;
+}
+
+.modalContent {
+    position: relative;
+    background: #1a1a1a;
+    padding: 40px;
     border-radius: 8px;
-    margin-bottom: 15px;
+    text-align: center;
+    border: 2px solid #e31b23;
+    max-width: 400px;
+    width: 90%;
+    animation: scaleUp 0.3s ease-out;
 }
 
-.alertaBeneficio {
-    background: #fff5f5;
-    border-left: 4px solid #ff0000;
-    padding: 15px;
-    display: flex;
-    gap: 10px;
-    border-radius: 0 8px 8px 0;
+@keyframes scaleUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
-.iconeCifrão {
-    color: #ff0000;
-    font-size: 18px;
+.iconeCadeado {
+    font-size: 28px;
+    color: var(--black-main);
 }
 
-.alertaBeneficio p {
-    font-size: 13px;
-    margin: 0;
-    color: #333;
-    font-weight: bold;
-    line-height: 1.4;
-}
-
-.cardValores {
-    background: #fff;
-    padding: 25px 20px 15px 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-.linhaValor {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #eee;
-}
-
-.linhaValor:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-}
-
-.rotuloValor {
-    font-size: 14px;
-    color: #333;
-    font-weight: bold;
-}
-
-.precoValor {
-    font-size: 16px;
-    color: #000;
-    font-weight: 900;
-}
-
-/* Responsividade Básica */
 @media (max-width: 992px) {
     .mainWrapper {
         flex-direction: column;
-        margin-top: 20px;
-        gap: 40px;
     }
 
     .colunaDireita {
         width: 100%;
-        position: relative;
-        top: 0;
     }
 }

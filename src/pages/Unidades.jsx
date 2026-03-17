@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import styles from './Unidades.module.css';
 
 import imgSaude from '../assets/unidadeSaude.png';
@@ -34,107 +34,114 @@ const unidadesData = [
 
 const Unidades = () => {
     const navigate = useNavigate();
+    const location = useLocation();
+    const planoVindoDePlanos = location.state?.planoSelecionado;
     const [busca, setBusca] = useState('');
     const [quantidade, setQuantidade] = useState(ITENS_POR_PAGINA);
 
-    // FUNÇÃO PARA CLICAR NA UNIDADE E IR PRO CADASTRO
     const handleEscolherUnidade = (unidade) => {
         localStorage.setItem('unidade_selecionada', JSON.stringify(unidade));
-        navigate('/cadastro');
-    };
+        navigate('/cadastro', {
+            state: {
+                planoNome: planoVindoDePlanos?.nome || "PLANO MAX",
+                preco: planoVindoDePlanos?.preco || "159,90",
+                unidadeNome: unidade.nome
+            }
+        });
 
-    // FUNÇÃO DA LOCALIZAÇÃO (CORRIGIDA)
-    const handleLocalizacao = () => {
-        if ("geolocation" in navigator) {
-            console.log("Solicitando acesso...");
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    alert("Localização detectada com sucesso!");
-                    setBusca("Saúde");
-                    setQuantidade(ITENS_POR_PAGINA);
-                },
-                (error) => {
-                    console.error(error);
-                    alert("Erro: Por favor, permita o acesso à localização.");
-                }
-            );
-        } else {
-            alert("Seu navegador não suporta geolocalização.");
-        }
-    };
+        };
 
-    const filtradas = unidadesData.filter(u =>
-        u.nome.toLowerCase().includes(busca.toLowerCase()) ||
-        u.bairro.toLowerCase().includes(busca.toLowerCase())
-    );
+        const handleLocalizacao = () => {
+            if ("geolocation" in navigator) {
+                console.log("Solicitando acesso...");
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        alert("Localização detectada com sucesso!");
+                        setBusca("Saúde");
+                        setQuantidade(ITENS_POR_PAGINA);
+                    },
+                    (error) => {
+                        console.error(error);
+                        alert("Erro: Por favor, permita o acesso à localização.");
+                    }
+                );
+            } else {
+                alert("Seu navegador não suporta geolocalização.");
+            }
+        };
 
-    const carregarMais = () => {
-        setQuantidade(prev => prev + ITENS_POR_PAGINA);
-    };
+        const filtradas = unidadesData.filter(u =>
+            u.nome.toLowerCase().includes(busca.toLowerCase()) ||
+            u.bairro.toLowerCase().includes(busca.toLowerCase())
+        );
 
-    return (
-        <div className={styles.pageLayout}>
-            <aside className={styles.sidebar}>
-                <h2 className={styles.tituloFiltro}>Filtros</h2>
-                <button className={styles.btnLocation} onClick={handleLocalizacao}>
-                    Habilitar localização
-                </button>
+        const carregarMais = () => {
+            setQuantidade(prev => prev + ITENS_POR_PAGINA);
+        };
 
-                <div className={styles.filterGroup}>
-                    <label>Estado</label>
-                    <select className={styles.selectFiltro}><option>São Paulo</option></select>
-                </div>
+        return (
+            <div className={styles.pageLayout}>
+                <aside className={styles.sidebar}>
+                    <h2 className={styles.tituloFiltro}>Filtros</h2>
+                    <button className={styles.btnLocation} onClick={handleLocalizacao}>
+                        Habilitar localização
+                    </button>
 
-                <div className={styles.filterGroup}>
-                    <label>Nome da Unidade</label>
-                    <input
-                        className={styles.inputFiltro}
-                        type="text"
-                        placeholder="Ex: Paulista"
-                        value={busca}
-                        onChange={(e) => {
-                            setBusca(e.target.value);
-                            setQuantidade(ITENS_POR_PAGINA);
-                        }}
-                    />
-                </div>
-            </aside>
-
-            <main className={styles.mainContent}>
-                <div className={styles.grid}>
-                    {filtradas.slice(0, quantidade).map(unidade => (
-                        <div
-                            key={unidade.id}
-                            className={styles.card}
-                            onClick={() => handleEscolherUnidade(unidade)}
-                        >
-                            <div className={styles.imageBox}>
-                                <img src={unidade.imagem} alt={unidade.nome} />
-                                <span className={styles.badgePreco}>A partir de R$ {unidade.preco}</span>
-                            </div>
-
-                            <div className={styles.cardInfo}>
-                                <h3>{unidade.nome}</h3>
-                                <p className={styles.enderecoText}>{unidade.endereco}</p>
-                                <p className={styles.bairroText}>{unidade.bairro}, SP</p>
-
-                                <button className={styles.btnPrimary}>Matricule-se</button>
-                                <button className={styles.btnSecondary}>Ver detalhes</button>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-
-                {quantidade < filtradas.length && (
-                    <div className={styles.containerVerMais}>
-                        <button className={styles.btnVerMais} onClick={carregarMais}>
-                            Ver mais unidades
-                        </button>
+                    <div className={styles.filterGroup}>
+                        <label>Estado</label>
+                        <select className={styles.selectFiltro}><option>São Paulo</option></select>
                     </div>
-                )}
-            </main>
-        </div>
-    );
-};
 
-export default Unidades;
+                    <div className={styles.filterGroup}>
+                        <label>Nome da Unidade</label>
+                        <input
+                            className={styles.inputFiltro}
+                            type="text"
+                            placeholder="Ex: Paulista"
+                            value={busca}
+                            onChange={(e) => {
+                                setBusca(e.target.value);
+                                setQuantidade(ITENS_POR_PAGINA);
+                            }}
+                        />
+                    </div>
+                </aside>
+
+                <main className={styles.mainContent}>
+                    <div className={styles.grid}>
+                        {filtradas.slice(0, quantidade).map(unidade => (
+                            <div
+                                key={unidade.id}
+                                className={styles.card}
+                                onClick={() => handleEscolherUnidade(unidade)}
+                            >
+                                <div className={styles.imageBox}>
+                                    <img src={unidade.imagem} alt={unidade.nome} />
+                                    <span className={styles.badgePreco}>A partir de R$ {unidade.preco}</span>
+                                </div>
+
+                                <div className={styles.cardInfo}>
+                                    <h3>{unidade.nome}</h3>
+                                    <p className={styles.enderecoText}>{unidade.endereco}</p>
+                                    <p className={styles.bairroText}>{unidade.bairro}, SP</p>
+
+                                    <button className={styles.btnPrimary}>Matricule-se</button>
+                                    <button className={styles.btnSecondary}>Ver detalhes</button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {quantidade < filtradas.length && (
+                        <div className={styles.containerVerMais}>
+                            <button className={styles.btnVerMais} onClick={carregarMais}>
+                                Ver mais unidades
+                            </button>
+                        </div>
+                    )}
+                </main>
+            </div>
+        );
+    };
+
+    export default Unidades;

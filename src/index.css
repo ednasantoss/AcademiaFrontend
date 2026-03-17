@@ -13,10 +13,28 @@
   padding: 0;
   box-sizing: border-box;
   font-family: 'Inter', sans-serif;
-  /* Ou sua fonte de preferência */
 }
 
 body {
   background-color: var(--black-soft);
   color: var(--white);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e31b23;
+  border-radius: 10px;
+  border: 2px solid #1a1a1a;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b3151a;
 }

@@ -1,11 +1,18 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FaInstagram, FaFacebook, FaWhatsapp, FaTiktok } from 'react-icons/fa';
 import styles from './Planos.module.css';
 
 const Planos = () => {
-    // 1. Lógica do FAQ (no topo da função)
+
+    const navigate = useNavigate();
+
     const [aberto, setAberto] = useState(null);
+
+    const contratarPlano = (plano) => {
+        localStorage.setItem('plano_selecionado', JSON.stringify(plano));
+        navigate('/unidades');
+    };
 
     const perguntas = [
         { q: "Quais documentos preciso para treinar?", a: "Apenas um documento com foto." },
@@ -57,7 +64,7 @@ const Planos = () => {
                                     <div className={styles.preco}>
                                         <span className={styles.simbolo}>R$</span>
                                         {p.preco}
-                                        <span className={styles.mes}>/mês*</span>
+                                        <span className={styles.tagPromocional}>3 meses por R$ 12,90/mês*</span>
                                     </div>
                                     <ul className={styles.beneficios}>
                                         {p.itens.map((item, idx) => (
@@ -65,14 +72,14 @@ const Planos = () => {
                                         ))}
                                     </ul>
                                 </div>
-                                {/* Procure essa parte no seu lista.map */}
-                                <Link
-                                    to="/unidades"
+
+                                { }
+                                <button
+                                    onClick={() => contratarPlano(p)}
                                     className={`${styles.botaoAssinar} ${p.destaque ? styles.botaoDestaque : ''}`}
-                                    style={{ textDecoration: 'none', display: 'block', textAlign: 'center' }}
                                 >
-                                    COMEÇAR AGORA
-                                </Link>
+                                    SELECIONAR PLANO
+                                </button>
                             </div>
                         </div>
                     ))}
@@ -84,7 +91,7 @@ const Planos = () => {
                 Consulte taxas de adesão e manutenção anual na unidade escolhida.
             </p>
 
-            {/* SEÇÃO FAQ ORGANIZADA */}
+            { }
             <section className={styles.faqSection}>
                 <h2 className={styles.tituloFaq}>Dúvidas Frequentes</h2>
                 <div className={styles.faqContainer}>
@@ -104,12 +111,12 @@ const Planos = () => {
 
             <footer className={styles.footer}>
                 <div className={styles.containerFooter}>
-                    {/* Logo */}
+                    { }
                     <div className={styles.footerBrand}>
                         <img src="/src/assets/logo.png" alt="MaxFit Connect" />
                     </div>
 
-                    {/* Colunas de navegação */}
+                    { }
                     <div className={styles.footerColumns}>
                         <div className={styles.footerColumn}>
                             <h4>Conheça</h4>
@@ -165,14 +172,14 @@ const Planos = () => {
                         </div>
                     </div>
 
-                    {/* Links rápidos */}
+                    { }
                     <div className={styles.footerLinks}>
                         <Link to="/privacidade">Privacidade</Link>
                         <Link to="/termos">Termos</Link>
                         <Link to="/contato">Contato</Link>
                     </div>
 
-                    {/* Copyright */}
+                    { }
                     <p className={styles.copy}>© 2025 MaxFit Connect. Todos os direitos reservados.</p>
                 </div>
             </footer>
