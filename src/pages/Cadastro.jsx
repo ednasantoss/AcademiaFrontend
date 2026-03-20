@@ -107,7 +107,7 @@ const Cadastro = () => {
     const finalizarCadastro = () => {
         localStorage.removeItem('plano_selecionado');
         localStorage.removeItem('unidade_selecionada');
-        navigate('/home', {
+        navigate('/', {
             state: {
                 usuario: formData.nome,
                 plano: planoNome

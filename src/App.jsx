@@ -10,11 +10,15 @@ import './App.css';
 // Criamos esse componente para poder usar o useLocation()
 function AppContent() {
     const location = useLocation();
-
+    // Define routes where the Navbar SHOULD appear
+    const allowedRoutes = ['/', '/planos', '/unidades'];
+      // Check if current path is in allowedRoutes
+    const showNavbar = allowedRoutes.includes(location.pathname);
+            // Check if current path is in allowedRoutes
     return (
         <div className="app-container">
             {/* A Navbar só aparece se o caminho NÃO for '/cadastro' */}
-            {location.pathname !== '/cadastro' && <Navbar />}
+            {showNavbar && <Navbar />}
 
             <main>
                 <Routes>
