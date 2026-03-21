@@ -386,3 +386,82 @@
         width: 100%;
     }
 }
+
+/* ============================================================
+   ADICIONE ESSES ESTILOS NO FINAL DO SEU Cadastro.module.css
+   ============================================================ */
+
+/* Wrapper do campo senha (input + botão olho) */
+.senhaWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.senhaWrapper input {
+    width: 100%;
+    padding: 15px 48px 15px 15px;
+    border: 2px solid #999;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 15px;
+    color: #333;
+    transition: all 0.2s ease;
+}
+
+.senhaWrapper input:focus {
+    border-color: var(--red-main);
+    box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.1);
+    outline: none;
+}
+
+/* Botão olho */
+.btnToggleSenha {
+    position: absolute;
+    right: 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+    padding: 0;
+}
+
+.btnToggleSenha:hover {
+    color: var(--red-main);
+}
+
+/* Indicador de requisito de senha */
+.requisito {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #999;
+    transition: color 0.25s ease;
+}
+
+/* Fica verde quando o requisito é satisfeito */
+.requisitoOk {
+    color: #16a34a;
+}
+
+/* Fica vermelho quando as senhas não coincidem */
+.requisitoErro {
+    color: #e31b23;
+}
+
+/* Erro geral (servidor offline) */
+.erroGeral {
+    background: #fff0f0;
+    border: 1px solid #e31b23;
+    border-radius: 8px;
+    color: #e31b23;
+    font-size: 0.875rem;
+    font-weight: bold;
+    padding: 12px 16px;
+    text-align: center;
+}

@@ -1,0 +1,339 @@
+/* ============================================================
+   Login.module.css — segue o padrão de Cadastro.module.css
+   ============================================================ */
+
+.pageLayout {
+    background-color: var(--white);
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+    color: #444;
+    user-select: none;
+}
+
+/* ── Layout principal ── */
+.mainWrapper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    align-items: flex-start;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px 60px;
+}
+
+/* ── Coluna esquerda: formulário ── */
+.colunaFormulario {
+    flex: 1;
+    max-width: 560px;
+}
+
+/* ── Título com barra vermelha — idêntico ao .tituloGigante ── */
+.tituloGigante {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 38px;
+    color: var(--black-main);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    padding-left: 15px;
+    border-left: 8px solid var(--red-main);
+}
+
+.chamada {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* ── Campos ── */
+.containerCampos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.itemCampo label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 900;
+    font-size: 11px;
+    color: var(--black-main);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.labelIcon {
+    font-size: 13px;
+    color: var(--red-main);
+}
+
+.itemCampo input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #999;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 15px;
+    color: #333;
+    display: block;
+    transition: all 0.2s ease;
+}
+
+.itemCampo input:focus {
+    background: #ffffff;
+    border-color: var(--red-main);
+    box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.1);
+    outline: none;
+}
+
+/* ── Wrapper do campo senha (input + botão olho) ── */
+.senhaWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.senhaWrapper input {
+    width: 100%;
+    padding: 15px 48px 15px 15px;
+    border: 2px solid #999;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 15px;
+    color: #333;
+    transition: all 0.2s ease;
+}
+
+.senhaWrapper input:focus {
+    border-color: var(--red-main);
+    box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.1);
+    outline: none;
+}
+
+.btnToggleSenha {
+    position: absolute;
+    right: 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.btnToggleSenha:hover {
+    color: var(--red-main);
+}
+
+/* ── Erros — idêntico ao Cadastro ── */
+.erroMsg {
+    color: #e31b23;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-top: 4px;
+    display: block;
+}
+
+.inputErro {
+    border: 1.5px solid #e31b23 !important;
+}
+
+.erroGeral {
+    background: #fff0f0;
+    border: 1px solid #e31b23;
+    border-radius: 8px;
+    color: #e31b23;
+    font-size: 0.875rem;
+    font-weight: bold;
+    padding: 12px 16px;
+    text-align: center;
+}
+
+/* ── Botão principal — idêntico ao .btnAcao ── */
+.btnAcao {
+    background: var(--red-main);
+    color: var(--white);
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 40px;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 35px;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+.btnAcao:hover:not(:disabled) {
+    background-color: #cc0000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(230, 0, 0, 0.4);
+}
+
+.btnAcao:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ── Link de cadastro ── */
+.linkCadastro {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.linkDestaque {
+    color: var(--red-main);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.linkDestaque:hover {
+    text-decoration: underline;
+}
+
+/* ── Coluna direita: painel decorativo ── */
+.colunaDireita {
+    width: 340px;
+    position: sticky;
+    top: 100px;
+}
+
+.painelDestaque {
+    background: var(--black-main);
+    border-radius: 12px;
+    padding: 36px 28px;
+    border: 2px solid var(--red-main);
+    box-shadow: 0 8px 30px rgba(230, 0, 0, 0.15);
+    color: var(--white);
+}
+
+.painelIcone {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.painelTitulo {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 22px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--white);
+}
+
+.painelTexto {
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.painelLista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.painelLista li {
+    font-size: 14px;
+    color: #eee;
+    font-weight: bold;
+}
+
+/* ── Modal — idêntico ao Cadastro.module.css ── */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.modalContent {
+    position: relative;
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid #e31b23;
+    max-width: 400px;
+    width: 90%;
+    animation: scaleUp 0.3s ease-out;
+}
+
+.modalIcon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.modalContent h3 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.modalContent p {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.btnClose {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #666;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.btnClose:hover {
+    color: #e31b23;
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ── Responsivo ── */
+@media (max-width: 992px) {
+    .mainWrapper {
+        flex-direction: column;
+        padding: 60px 20px 40px;
+    }
+
+    .colunaDireita {
+        width: 100%;
+        position: static;
+    }
+
+    .tituloGigante {
+        font-size: 28px;
+    }
+}

@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import PhoneInput from 'react-phone-input-2';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { AiFillBank } from 'react-icons/ai';
-import { FiArrowLeft, FiLock, FiDollarSign } from 'react-icons/fi';
+import { FiArrowLeft, FiLock, FiDollarSign, FiEye, FiEyeOff } from 'react-icons/fi';
 import { SiVisa, SiMastercard, SiPaypal } from 'react-icons/si';
 import 'react-phone-input-2/lib/style.css';
 import pt from 'react-phone-input-2/lang/pt.json';
@@ -46,9 +46,10 @@ const validarCPFReal = (cpf) => {
 
 const Cadastro = () => {
     const navigate = useNavigate();
-    const location = useLocation();
     const [showModal, setShowModal] = useState(false);
     const [errors, setErrors] = useState({});
+    const [mostrarSenha, setMostrarSenha] = useState(false);
+    const [mostrarConfirmarSenha, setMostrarConfirmarSenha] = useState(false);
 
     const [dadosResumo, setDadosResumo] = useState({
         planoNome: '',
@@ -60,6 +61,8 @@ const Cadastro = () => {
         cpf: '',
         nome: '',
         email: '',
+        senha: '',
+        confirmarSenha: '',
         genero: '',
         nascimento: '',
         telefone: ''
@@ -76,14 +79,12 @@ const Cadastro = () => {
             setDadosResumo({
                 planoNome: planoData.nome,
                 preco: planoData.preco,
-                unidadeNome: unidadeData?.nome || "Unidade não selecionada"
+                unidadeNome: unidadeData?.nome || 'Unidade não selecionada'
             });
         }
 
         const handleEsc = (event) => {
-            if (event.key === 'Escape') {
-                setShowModal(false);
-            }
+            if (event.key === 'Escape') setShowModal(false);
         };
 
         window.addEventListener('keydown', handleEsc);
@@ -92,12 +93,18 @@ const Cadastro = () => {
 
     const { planoNome, preco, unidadeNome } = dadosResumo;
 
+    // Requisitos de senha
+    const senhaTemMinimo = formData.senha.length >= 5;
+    const senhasIguais = formData.senha === formData.confirmarSenha && formData.confirmarSenha.length > 0;
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         let valorFormatado = value;
         if (name === 'cpf') valorFormatado = aplicarMascaraCPF(value);
         if (name === 'nascimento') valorFormatado = aplicarMascaraData(value);
         setFormData(prev => ({ ...prev, [name]: valorFormatado }));
+        // Limpa erro do campo ao digitar
+        if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
     };
 
     const handlePhoneChange = (value) => {
@@ -115,55 +122,76 @@ const Cadastro = () => {
         });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         let proximosErros = {};
 
         if (!validarCPFReal(formData.cpf)) {
-            proximosErros.cpf = "CPF inválido. Confira os números.";
+            proximosErros.cpf = 'CPF inválido. Confira os números.';
         }
 
         if (!formData.nome.trim().includes(' ')) {
-            proximosErros.nome = "Insira seu nome completo (nome e sobrenome).";
+            proximosErros.nome = 'Insira seu nome completo (nome e sobrenome).';
         }
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(formData.email)) {
-            proximosErros.email = "Insira um e-mail válido.";
+            proximosErros.email = 'Insira um e-mail válido.';
         }
 
-        const [dia, mes, ano] = formData.nascimento.split('/').map(Number);
-        if (dia === 0 || mes === 0 || ano === 0) {
-            proximosErros.nascimento = "Data inválida.";
+        if (formData.senha.length < 5) {
+            proximosErros.senha = 'A senha deve ter pelo menos 5 caracteres.';
+        }
+
+        if (formData.senha !== formData.confirmarSenha) {
+            proximosErros.confirmarSenha = 'As senhas não coincidem.';
         }
 
         if (formData.nascimento.length < 10) {
-            proximosErros.nascimento = "Data incompleta (DD/MM/AAAA).";
-
+            proximosErros.nascimento = 'Data incompleta (DD/MM/AAAA).';
         } else {
-
             const [dia, mes, ano] = formData.nascimento.split('/').map(Number);
             const dataNasc = new Date(ano, mes - 1, dia);
             const hoje = new Date();
             let idadeCalculada = hoje.getFullYear() - dataNasc.getFullYear();
             const m = hoje.getMonth() - dataNasc.getMonth();
-            if (m < 0 || (m === 0 && hoje.getDate() < dataNasc.getDate())) {
-                idadeCalculada--;
-            }
+            if (m < 0 || (m === 0 && hoje.getDate() < dataNasc.getDate())) idadeCalculada--;
 
             if (isNaN(dataNasc.getTime()) || idadeCalculada < 14) {
-                proximosErros.nascimento = "A idade mínima é 14 anos.";
+                proximosErros.nascimento = 'A idade mínima é 14 anos.';
             }
         }
 
         if (formData.telefone.length < 10) {
-            proximosErros.telefone = "Número de telefone inválido.";
+            proximosErros.telefone = 'Número de telefone inválido.';
         }
 
         setErrors(proximosErros);
+        if (Object.keys(proximosErros).length > 0) return;
 
-        if (Object.keys(proximosErros).length === 0) {
+        // ── Envia para o backend ──────────────────────────────────────────
+        try {
+            const response = await fetch('http://localhost:3001/api/cadastro', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    nome: formData.nome,
+                    email: formData.email,
+                    senha: formData.senha,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                // E-mail já cadastrado ou outro erro do servidor
+                setErrors({ email: data.error || 'Erro ao criar conta.' });
+                return;
+            }
+
             setShowModal(true);
+        } catch {
+            setErrors({ geral: 'Não foi possível conectar ao servidor.' });
         }
     };
 
@@ -174,6 +202,7 @@ const Cadastro = () => {
                     <FiArrowLeft /> Voltar
                 </button>
             </div>
+
             <main className={styles.mainWrapper}>
                 <div className={styles.colunaEsquerda}>
                     <form onSubmit={handleSubmit}>
@@ -181,24 +210,91 @@ const Cadastro = () => {
                         <p className={styles.chamada}>Agora, vamos criar seu cadastro na MaxFit:</p>
 
                         <div className={styles.containerCampos}>
+
+                            {/* CPF */}
                             <div className={styles.itemCampo}>
                                 <label>CPF</label>
                                 <input type="text" name="cpf" placeholder="000.000.000-00" value={formData.cpf} onChange={handleChange} required />
                                 {errors.cpf && <span className={styles.erroMsg}>{errors.cpf}</span>}
                             </div>
 
+                            {/* Nome */}
                             <div className={styles.itemCampo}>
                                 <label>Nome completo</label>
                                 <input type="text" name="nome" placeholder="Digite seu nome completo" value={formData.nome} onChange={handleChange} required />
                                 {errors.nome && <span className={styles.erroMsg}>{errors.nome}</span>}
                             </div>
 
+                            {/* E-mail */}
                             <div className={styles.itemCampo}>
                                 <label>E-mail</label>
                                 <input type="email" name="email" placeholder="ex: contato@maxfit.com" value={formData.email} onChange={handleChange} required />
                                 {errors.email && <span className={styles.erroMsg}>{errors.email}</span>}
                             </div>
 
+                            {/* ── SENHA ── */}
+                            <div className={styles.itemCampo}>
+                                <label>Crie sua senha</label>
+                                <div className={styles.senhaWrapper}>
+                                    <input
+                                        type={mostrarSenha ? 'text' : 'password'}
+                                        name="senha"
+                                        placeholder="Mínimo 5 caracteres"
+                                        value={formData.senha}
+                                        onChange={handleChange}
+                                        className={errors.senha ? styles.inputErro : ''}
+                                        required
+                                        autoComplete="new-password"
+                                    />
+                                    <button
+                                        type="button"
+                                        className={styles.btnToggleSenha}
+                                        onClick={() => setMostrarSenha(prev => !prev)}
+                                        aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+                                    >
+                                        {mostrarSenha ? <FiEyeOff /> : <FiEye />}
+                                    </button>
+                                </div>
+                                {/* Requisito visual */}
+                                <span className={`${styles.requisito} ${senhaTemMinimo ? styles.requisitoOk : ''}`}>
+                                    {senhaTemMinimo ? '✔' : '○'} Mínimo 5 caracteres
+                                </span>
+                                {errors.senha && <span className={styles.erroMsg}>{errors.senha}</span>}
+                            </div>
+
+                            {/* ── CONFIRMAR SENHA ── */}
+                            <div className={styles.itemCampo}>
+                                <label>Confirme sua senha</label>
+                                <div className={styles.senhaWrapper}>
+                                    <input
+                                        type={mostrarConfirmarSenha ? 'text' : 'password'}
+                                        name="confirmarSenha"
+                                        placeholder="Repita a senha"
+                                        value={formData.confirmarSenha}
+                                        onChange={handleChange}
+                                        className={errors.confirmarSenha ? styles.inputErro : ''}
+                                        required
+                                        autoComplete="new-password"
+                                    />
+                                    <button
+                                        type="button"
+                                        className={styles.btnToggleSenha}
+                                        onClick={() => setMostrarConfirmarSenha(prev => !prev)}
+                                        aria-label={mostrarConfirmarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+                                    >
+                                        {mostrarConfirmarSenha ? <FiEyeOff /> : <FiEye />}
+                                    </button>
+                                </div>
+                                {/* Requisito visual — só aparece quando o campo tem algo */}
+                                {formData.confirmarSenha.length > 0 && (
+                                    <span className={`${styles.requisito} ${senhasIguais ? styles.requisitoOk : styles.requisitoErro}`}>
+                                        {senhasIguais ? '✔ Senhas coincidem' : '✖ Senhas não coincidem'}
+                                    </span>
+                                )}
+                                {errors.confirmarSenha && <span className={styles.erroMsg}>{errors.confirmarSenha}</span>}
+                            </div>
+
+                            {/* Gênero + Nascimento */}
                             <div className={styles.linhaDupla}>
                                 <div className={styles.itemCampo}>
                                     <label>Gênero</label>
@@ -217,6 +313,7 @@ const Cadastro = () => {
                                 </div>
                             </div>
 
+                            {/* Telefone */}
                             <div className={styles.itemCampo}>
                                 <label>DDD + CELULAR</label>
                                 <PhoneInput
@@ -229,6 +326,11 @@ const Cadastro = () => {
                                 />
                                 {errors.telefone && <span className={styles.erroMsg}>{errors.telefone}</span>}
                             </div>
+
+                            {/* Erro geral (servidor offline) */}
+                            {errors.geral && (
+                                <div className={styles.erroGeral}>{errors.geral}</div>
+                            )}
                         </div>
 
                         <div className={styles.footerFormulario}>
@@ -276,6 +378,7 @@ const Cadastro = () => {
                     </div>
                 </div>
 
+                {/* Resumo da compra */}
                 <aside className={styles.colunaDireita}>
                     <div className={styles.cardResumo}>
                         <h3 className={styles.tituloResumo}>Detalhes da compra</h3>
@@ -296,12 +399,13 @@ const Cadastro = () => {
                             <strong>R$ 0,00</strong>
                         </div>
                         <p className={styles.textoInformativoRodape}>
-                            Uma cobrança é gerada a cada mês. Portanto, em 1 ano você terá pago R$ {parseFloat(preco.replace(',', '.')) * 12} sem comprometer o limite do seu cartão.
+                            Uma cobrança é gerada a cada mês. Portanto, em 1 ano você terá pago R$ {parseFloat(String(preco).replace(',', '.')) * 12} sem comprometer o limite do seu cartão.
                         </p>
                     </div>
                 </aside>
             </main>
 
+            {/* Modal de sucesso */}
             {showModal && (
                 <div className={styles.modalOverlay} onClick={() => setShowModal(false)}>
                     <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>

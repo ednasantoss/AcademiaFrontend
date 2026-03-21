@@ -5,27 +5,24 @@ import Home from './pages/Home';
 import Planos from './pages/Planos';
 import Unidades from './pages/Unidades';
 import Cadastro from './pages/Cadastro';
+import Login from './pages/Login';   // ← import que estava faltando
 import './App.css';
 
-// Criamos esse componente para poder usar o useLocation()
 function AppContent() {
     const location = useLocation();
-    // Define routes where the Navbar SHOULD appear
-    const allowedRoutes = ['/', '/planos', '/unidades'];
-      // Check if current path is in allowedRoutes
+    const allowedRoutes = ['/', '/planos', '/unidades', '/login'];
     const showNavbar = allowedRoutes.includes(location.pathname);
-            // Check if current path is in allowedRoutes
+
     return (
         <div className="app-container">
-            {/* A Navbar só aparece se o caminho NÃO for '/cadastro' */}
             {showNavbar && <Navbar />}
-
             <main>
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/planos" element={<Planos />} />
                     <Route path="/unidades" element={<Unidades />} />
                     <Route path="/cadastro" element={<Cadastro />} />
+                    <Route path="/login" element={<Login />} />
                 </Routes>
             </main>
         </div>
